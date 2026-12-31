@@ -3,7 +3,7 @@ name: Record NESO plan
 
 on:
   schedule:
-    - cron: "13,43 * * * *" # 13 and 43 minutes past every hour
+    - cron: "17,47 * * * *" # 17 and 47 minutes past every hour
   workflow_dispatch: # adds a "Run workflow" button for running it by hand
 
 permissions:
