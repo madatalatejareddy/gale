@@ -1,0 +1,34 @@
+# Runs record_neso.py every half hour and saves anything new back into this repository.
+name: Record NESO plan
+
+on:
+  schedule:
+    - cron: "13,43 * * * *" # 13 and 43 minutes past every hour
+  workflow_dispatch: # adds a "Run workflow" button for running it by hand
+
+permissions:
+  contents: write # lets the job save new files here
+
+concurrency:
+  group: record-neso # never two runs at once
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check for a new plan
+        run: python3 record_neso.py
+      - name: Save anything new
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nothing new to save."
+          else
+            git commit -m "New NESO plan"
+            git push
+          fi
