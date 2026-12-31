@@ -16,7 +16,7 @@ This is the first part: a recorder. NESO runs Britain's electricity grid and pub
 
 ## How it runs
 
-GitHub runs `record_neso.py` at 13 and 43 minutes past every hour. The timing is set in `.github/workflows/record.yml`. To run it by hand, open the **Actions** tab, choose **Record NESO plan**, then **Run workflow**.
+GitHub runs `record_neso.py` twice an hour. The timing is set in `.github/workflows/record.yml`. To run it by hand, open the **Actions** tab, choose **Record NESO plan**, then **Run workflow**.
 
 To try it on your own computer, run `python record_neso.py`. On Windows, run `pip install tzdata` once first.
 
